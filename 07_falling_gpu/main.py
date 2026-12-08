@@ -99,7 +99,7 @@ while running:
     if gpu_rect.colliderect(basket_rect):
 
         caught_gpu += 1
-        #dial_up.play()
+        dial_up.play()
 
         gpu_rect.x = random.randint(0, width-gpu_width)
         gpu_rect.y = -150
