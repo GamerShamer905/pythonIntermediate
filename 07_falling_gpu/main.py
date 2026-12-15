@@ -27,6 +27,10 @@ white = (255, 255, 255)
 display_surface = pygame.display.set_mode((width, height))
 pygame.display.set_caption("My First Pygame Window")
 
+with open("high_score.txt", "r") as file:
+    high_score = file.read()
+    high_score = int(high_score)
+
 myfont = pygame.font.Font(None, 36)
 
 running = True
@@ -76,6 +80,8 @@ while running:
 
     for event in pygame.event.get():
         if event.type == pygame.QUIT:
+            with open("high_score.txt", "w") as file:
+                file.write(str(high_score))
             running = False
 
     keys = pygame.key.get_pressed()
@@ -99,6 +105,8 @@ while running:
     if gpu_rect.colliderect(basket_rect):
 
         caught_gpu += 1
+        if caught_gpu > high_score:
+            high_score = caught_gpu
         dial_up.play()
 
         gpu_rect.x = random.randint(0, width-gpu_width)
@@ -114,9 +122,14 @@ while running:
         f"Score : {caught_gpu}", True, (0, 0, 255)
     )
 
+    high_score_text = myfont.render(
+        f"High Score : {high_score}", True, (255, 0, 0)
+    )
+
     display_surface.blit(huang, huang_rect)
     display_surface.blit(graphics_card, gpu_rect)
     display_surface.blit(score_text, (width-200, 10))
+    display_surface.blit(high_score_text, (width-200, 40))
 
     pygame.display.update()
 
